@@ -1,0 +1,61 @@
+import maya.cmds as cmds
+from PySide6 import QtWidgets
+
+
+class CleanupCrewGUI (QtWidgets.QWidget):
+
+    def __init__(self):
+        super(CleanupCrewGUI, self).__init__()
+
+        self.setWindowTitle("The Cleanup Crew 🧹")
+        self. setFixedSize(350, 350)
+
+        self.createWidgets()
+
+    def createWidgets(self):
+
+        layout = QtWidgets.QVBoxLayout()
+
+        # Rename
+        self.nameLabel = QtWidgets.QLabel("New Object Name")
+        self.nameField = QtWidgets.QLineEdit()
+
+        self.numberCheckBox = QtWidgets.QCheckBox("Automatic Numbering")
+
+        self.renameButton = QtWidgets.QPushButton("Rename Selected")
+
+        # Cleanup
+        self.deleteHistoryButton = QtWidgets.QPushButton("Delete History")
+
+        self.freezeButton = QtWidgets.QPushButton("Freeze Transforms")
+
+        self.centerPivotButton = QtWidgets.QPushButton("Center Pivot")
+
+        # Organization
+        self.findUnnamedButton = QtWidgets.QPushButton("Find Default Names")
+
+        self.groupButton = QtWidgets.QPushButton("Group Objects")
+
+        # Widgets
+        layout.addWidget(self.nameLabel)
+        layout.addWidget(self.nameField)
+
+        layout.addWidget(self.numberCheckBox)
+
+        layout.addWidget(self.renameButton)
+
+        layout.addWidget(self.deleteHistoryButton)
+
+        layout.addWidget(self.freezeButton)
+
+        layout.addWidget(self.centerPivotButton)
+
+        layout.addWidget(self.findUnnamedButton)
+
+        layout.addWidget(self.groupButton)
+
+        self.setLayout(layout)
+
+
+window = CleanupCrewGUI()
+window.show()
