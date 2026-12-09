@@ -1,4 +1,4 @@
-# The Cleanup Crew
+# The Cleanup Crew 🧹
 
 ## Overview 
 
