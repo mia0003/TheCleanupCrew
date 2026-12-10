@@ -80,7 +80,6 @@ class CleanupCrewGUI (QtWidgets.QDialog):
         self.setWindowTitle("The Cleanup Crew 🧹")
         self.setFixedSize(350, 300)
 
-        self.setModal(False)
         self.setWindowFlags(self.windowFlags() |
                             QtCore.Qt.WindowStaysOnTopHint)
 
