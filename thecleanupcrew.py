@@ -1,5 +1,5 @@
 import maya.cmds as cmds
-from PySide6 import QtWidgets
+from PySide6 import QtWidgets, QtCore
 
 
 def renameObjects(newName, autoNumber):
@@ -72,13 +72,17 @@ def findDefaultNames():
         print("No default named objects found.")
 
 
-class CleanupCrewGUI (QtWidgets.QWidget):
+class CleanupCrewGUI (QtWidgets.QDialog):
 
     def __init__(self):
         super(CleanupCrewGUI, self).__init__()
 
         self.setWindowTitle("The Cleanup Crew 🧹")
-        self. setFixedSize(350, 350)
+        self.setFixedSize(350, 450)
+
+        self.setModal(False)
+        self.setWindowFlags(self.windowFlags() |
+                            QtCore.Qt.WindowStaysOnTopHint)
 
         self.createWidgets()
 
@@ -160,5 +164,10 @@ class CleanupCrewGUI (QtWidgets.QWidget):
         findDefaultNames()
 
 
-window = CleanupCrewGUI()
-window.show()
+try:
+    cleanupWindow.close()
+except NameError:
+    pass
+
+cleanupWindow = CleanupCrewGUI()
+cleanupWindow.show()
