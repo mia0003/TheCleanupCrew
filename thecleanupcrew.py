@@ -2,6 +2,18 @@ import maya.cmds as cmds
 from PySide6 import QtWidgets
 
 
+def renameObjects(newName, autoNumber):
+
+    selectedObjects = cmds.ls(selection=True)
+
+    for i, obj in enumerate(selectedObjects):
+
+        if autoNumber:
+            cmds.rename(obj, f"{newName}_{i + 1:02d}")
+        else:
+            cmds.rename(obj, newName)
+
+
 class CleanupCrewGUI (QtWidgets.QWidget):
 
     def __init__(self):
@@ -55,6 +67,14 @@ class CleanupCrewGUI (QtWidgets.QWidget):
         layout.addWidget(self.groupButton)
 
         self.setLayout(layout)
+
+        self.renameButton.clicked.connect(self.renameSelected)
+
+    def renameSelected(self):
+
+        newName = self.nameField.text()
+        autoNumber = self.numberCheckBox.isChecked()
+        renameObjects(newName, autoNumber)
 
 
 window = CleanupCrewGUI()
