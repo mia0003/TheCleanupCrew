@@ -29,6 +29,14 @@ def freezeTransforms():
                       scale=True)
 
 
+def centerPivot():
+
+    selectedObjects = cmds.ls(selection=True)
+
+    for obj in selectedObjects:
+        cmds.xform(obj, centerPivots=True)
+
+
 class CleanupCrewGUI (QtWidgets.QWidget):
 
     def __init__(self):
@@ -86,6 +94,7 @@ class CleanupCrewGUI (QtWidgets.QWidget):
         self.renameButton.clicked.connect(self.renameSelected)
         self.deleteHistoryButton.clicked.connect(self.deleteHistory)
         self.freezeButton.clicked.connect(self.freezeTransforms)
+        self.centerPivotButton.clicked.connect(self.centerPivot)
 
     def renameSelected(self):
 
@@ -100,6 +109,10 @@ class CleanupCrewGUI (QtWidgets.QWidget):
     def freezeTransforms(self):
 
         freezeTransforms()
+
+    def centerPivot(self):
+
+        centerPivot()
 
 
 window = CleanupCrewGUI()
