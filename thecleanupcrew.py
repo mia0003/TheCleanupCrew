@@ -14,6 +14,13 @@ def renameObjects(newName, autoNumber):
             cmds.rename(obj, newName)
 
 
+def deleteHistory():
+
+    selectedObjects = cmds.ls(selection=True)
+
+    cmds.delete(selectedObjects, constructionHistory=True)
+
+
 class CleanupCrewGUI (QtWidgets.QWidget):
 
     def __init__(self):
@@ -69,12 +76,17 @@ class CleanupCrewGUI (QtWidgets.QWidget):
         self.setLayout(layout)
 
         self.renameButton.clicked.connect(self.renameSelected)
+        self.deleteHistoryButton.clicked.connect(self.deleteHistory)
 
     def renameSelected(self):
 
         newName = self.nameField.text()
         autoNumber = self.numberCheckBox.isChecked()
         renameObjects(newName, autoNumber)
+
+    def deleteHistory(self):
+
+        deleteHistory()
 
 
 window = CleanupCrewGUI()
