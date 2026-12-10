@@ -37,6 +37,14 @@ def centerPivot():
         cmds.xform(obj, centerPivots=True)
 
 
+def groupObjects():
+
+    selectedObjects = cmds.ls(selection=True)
+
+    if selectedObjects:
+        cmds.group(selectedObjects, name="Grouped_Objects")
+
+
 class CleanupCrewGUI (QtWidgets.QWidget):
 
     def __init__(self):
@@ -95,6 +103,7 @@ class CleanupCrewGUI (QtWidgets.QWidget):
         self.deleteHistoryButton.clicked.connect(self.deleteHistory)
         self.freezeButton.clicked.connect(self.freezeTransforms)
         self.centerPivotButton.clicked.connect(self.centerPivot)
+        self.groupButton.clicked.connect(self.groupObjects)
 
     def renameSelected(self):
 
@@ -113,6 +122,10 @@ class CleanupCrewGUI (QtWidgets.QWidget):
     def centerPivot(self):
 
         centerPivot()
+
+    def groupObjects(self):
+
+        groupObjects()
 
 
 window = CleanupCrewGUI()
