@@ -42,7 +42,34 @@ def groupObjects():
     selectedObjects = cmds.ls(selection=True)
 
     if selectedObjects:
-        cmds.group(selectedObjects, name="Grouped_Objects")
+        cmds.group(selectedObjects)
+
+
+def findDefaultNames():
+
+    sceneObjects = cmds.ls()
+
+    defaultObjects = []
+
+    defaultNames = ["pCube", "pSphere", "pCylinder", "pPlane", "pCone",
+                    "pTorus"]
+
+    for obj in sceneObjects:
+
+        for name in defaultNames:
+
+            if obj.startswith(name):
+                defaultObjects.append(obj)
+
+    if defaultObjects:
+
+        cmds.select(defaultObjects)
+
+        print("Default named objects:")
+        print(defaultObjects)
+
+    else:
+        print("No default named objects found.")
 
 
 class CleanupCrewGUI (QtWidgets.QWidget):
@@ -104,6 +131,7 @@ class CleanupCrewGUI (QtWidgets.QWidget):
         self.freezeButton.clicked.connect(self.freezeTransforms)
         self.centerPivotButton.clicked.connect(self.centerPivot)
         self.groupButton.clicked.connect(self.groupObjects)
+        self.findUnnamedButton.clicked.connect(self.findDefaultNames)
 
     def renameSelected(self):
 
@@ -126,6 +154,10 @@ class CleanupCrewGUI (QtWidgets.QWidget):
     def groupObjects(self):
 
         groupObjects()
+
+    def findDefaultNames(self):
+
+        findDefaultNames()
 
 
 window = CleanupCrewGUI()
