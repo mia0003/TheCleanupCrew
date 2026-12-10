@@ -92,7 +92,6 @@ class CleanupCrewGUI (QtWidgets.QDialog):
         layout.setSpacing(5)
         layout.setContentsMargins(10, 10, 10, 10)
 
-        # Rename
         self.nameLabel = QtWidgets.QLabel("New Object Name")
         self.nameField = QtWidgets.QLineEdit()
 
@@ -100,19 +99,16 @@ class CleanupCrewGUI (QtWidgets.QDialog):
 
         self.renameButton = QtWidgets.QPushButton("Rename Selected")
 
-        # Cleanup
         self.deleteHistoryButton = QtWidgets.QPushButton("Delete History")
 
         self.freezeButton = QtWidgets.QPushButton("Freeze Transforms")
 
         self.centerPivotButton = QtWidgets.QPushButton("Center Pivot")
 
-        # Organization
         self.findUnnamedButton = QtWidgets.QPushButton("Find Default Names")
 
         self.groupButton = QtWidgets.QPushButton("Group Objects")
 
-        # Widgets
         layout.addWidget(self.nameLabel)
         layout.addWidget(self.nameField)
 
