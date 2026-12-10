@@ -21,6 +21,14 @@ def deleteHistory():
     cmds.delete(selectedObjects, constructionHistory=True)
 
 
+def freezeTransforms():
+
+    selectedObjects = cmds.ls(selection=True)
+
+    cmds.makeIdentity(selectedObjects, apply=True, translate=True, rotate=True,
+                      scale=True)
+
+
 class CleanupCrewGUI (QtWidgets.QWidget):
 
     def __init__(self):
@@ -77,6 +85,7 @@ class CleanupCrewGUI (QtWidgets.QWidget):
 
         self.renameButton.clicked.connect(self.renameSelected)
         self.deleteHistoryButton.clicked.connect(self.deleteHistory)
+        self.freezeButton.clicked.connect(self.freezeTransforms)
 
     def renameSelected(self):
 
@@ -87,6 +96,10 @@ class CleanupCrewGUI (QtWidgets.QWidget):
     def deleteHistory(self):
 
         deleteHistory()
+
+    def freezeTransforms(self):
+
+        freezeTransforms()
 
 
 window = CleanupCrewGUI()
