@@ -78,7 +78,7 @@ class CleanupCrewGUI (QtWidgets.QDialog):
         super(CleanupCrewGUI, self).__init__()
 
         self.setWindowTitle("The Cleanup Crew 🧹")
-        self.setFixedSize(350, 450)
+        self.setFixedSize(350, 300)
 
         self.setModal(False)
         self.setWindowFlags(self.windowFlags() |
@@ -89,6 +89,8 @@ class CleanupCrewGUI (QtWidgets.QDialog):
     def createWidgets(self):
 
         layout = QtWidgets.QVBoxLayout()
+        layout.setSpacing(5)
+        layout.setContentsMargins(10, 10, 10, 10)
 
         # Rename
         self.nameLabel = QtWidgets.QLabel("New Object Name")
